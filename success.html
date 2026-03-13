@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activation Successful | Sidekick Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0f172a] text-white flex items-center justify-center min-h-screen">
+
+    <div class="max-w-md w-full bg-[#1e293b] p-8 rounded-2xl border border-slate-700 shadow-2xl text-center">
+        <div class="mb-6 flex justify-center">
+            <div class="bg-green-500/10 p-4 rounded-full border border-green-500/20">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="text-3xl font-bold mb-2">Payment Verified!</h1>
+        <p class="text-slate-400 mb-8">Your Sidekick Pro subscription is now active.</p>
+
+        <div class="bg-[#0f172a] p-4 rounded-xl border border-slate-700 mb-6">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Your Activation ID</label>
+            <div class="flex items-center space-x-2">
+                <code id="sub-id-display" class="flex-1 bg-transparent text-blue-400 font-mono text-sm overflow-hidden text-ellipsis">Loading ID...</code>
+                <button onclick="copyToClipboard()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 rounded text-xs transition-colors">
+                    Copy
+                </button>
+            </div>
+        </div>
+
+        <div class="text-left space-y-4 text-sm text-slate-300">
+            <p class="font-semibold text-white">Next Steps:</p>
+            <ol class="list-decimal list-inside space-y-2">
+                <li>Copy the Activation ID above.</li>
+                <li>Open the <span class="text-blue-400">Sidekick</span> extension.</li>
+                <li>Paste the ID into the activation field.</li>
+            </ol>
+        </div>
+
+        <p id="copy-status" class="mt-6 text-xs text-green-500 opacity-0 transition-opacity">ID Copied to clipboard!</p>
+    </div>
+
+    <script>
+        // Extract the subid from the URL (e.g., success.html?subid=I-12345)
+        const urlParams = new URLSearchParams(window.location.search);
+        const subId = urlParams.get('subid');
+        const display = document.getElementById('sub-id-display');
+
+        if (subId) {
+            display.innerText = subId;
+        } else {
+            display.innerText = "No ID Found - Check Email";
+        }
+
+        function copyToClipboard() {
+            if (subId) {
+                navigator.clipboard.writeText(subId).then(() => {
+                    const status = document.getElementById('copy-status');
+                    status.style.opacity = '1';
+                    setTimeout(() => { status.style.opacity = '0'; }, 3000);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
