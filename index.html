@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activate Sidekick Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&vault=true&intent=subscription"></script>
+</head>
+<body class="bg-[#0f172a] text-white flex items-center justify-center min-h-screen">
+
+    <div class="max-w-md w-full bg-[#1e293b] p-8 rounded-2xl border border-slate-700 shadow-2xl text-center">
+        <div class="mb-6">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+                SIDEKICK PRO
+            </h1>
+            <p class="text-slate-400 mt-2">Unlimited Lead Generation & CRM Sync</p>
+        </div>
+
+        <div class="bg-[#0f172a] p-6 rounded-xl border border-blue-500/30 mb-8">
+            <span class="text-4xl font-bold">$19.99</span>
+            <span class="text-slate-400">/ month</span>
+            <ul class="text-sm text-left mt-4 space-y-2 text-slate-300">
+                <li>✅ Unlimited Searches</li>
+                <li>✅ Instant Google Sheets Sync</li>
+                <li>✅ Priority Support</li>
+            </ul>
+        </div>
+
+        <div id="paypal-button-container"></div>
+
+        <p class="text-xs text-slate-500 mt-6">
+            Secure payment processed by PayPal. Cancel anytime.
+        </p>
+    </div>
+
+    <script>
+        paypal.Buttons({
+            style: {
+                shape: 'rect',
+                color: 'blue',
+                layout: 'vertical',
+                label: 'subscribe'
+            },
+            createSubscription: function(data, actions) {
+                return actions.subscription.create({
+                    'plan_id': 'P-YOUR_PLAN_ID' // Paste your Plan ID here
+                });
+            },
+            onApprove: function(data, actions) {
+                window.location.href = "success.html?subid=" + data.subscriptionID;
+            }
+        }).render('#paypal-button-container');
+    </script>
+</body>
+</html>
